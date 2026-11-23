@@ -38,7 +38,7 @@ const Links = [
   },
   {
     label: "Categories",
-    href: "/products/category",
+    href: "/category",
     icon: BiSolidCategory,
   },
   {

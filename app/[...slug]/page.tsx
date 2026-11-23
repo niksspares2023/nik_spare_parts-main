@@ -38,7 +38,7 @@ export default async function NecessaryPage({
     case "products":
       return <ProductsPage />;
 
-    case "products/category":
+    case "category":
       return <ProductsCategory />;
 
     case "blogs":
