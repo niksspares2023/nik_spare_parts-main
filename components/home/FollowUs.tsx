@@ -1,36 +1,44 @@
 import Link from "next/link";
-import { FaInstagram, FaFacebookF, FaYoutube, FaWhatsapp } from "react-icons/fa6";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaYoutube,
+  FaWhatsapp,
+} from "react-icons/fa6";
 
 const socialLinks = [
   {
     label: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/invites/contact/?utm_content=rzdko69&bqrl=1hp4jdpbe5vuw",
     icon: FaInstagram,
     accent: "from-[#f09433] via-[#dc2743] to-[#bc1888]",
   },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/niks.spares",
     icon: FaFacebookF,
     accent: "from-[#1877f2] to-[#166fe5]",
   },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/",
-    icon: FaYoutube,
-    accent: "from-[#ff0000] to-[#cc0000]",
-  },
-  {
-    label: "WhatsApp",
-    href: "https://wa.me/919990013518",
-    icon: FaWhatsapp,
-    accent: "from-[#25d366] to-[#128c7e]",
-  },
+  // {
+  //   label: "YouTube",
+  //   href: "https://www.youtube.com/",
+  //   icon: FaYoutube,
+  //   accent: "from-[#ff0000] to-[#cc0000]",
+  // },
+  // {
+  //   label: "WhatsApp",
+  //   href: "https://wa.me/919990013518",
+  //   icon: FaWhatsapp,
+  //   accent: "from-[#25d366] to-[#128c7e]",
+  // },
 ];
 
 export default function FollowUs() {
   return (
-    <section aria-label="Follow us on social media" className="w-full px-4 py-14">
+    <section
+      aria-label="Follow us on social media"
+      className="w-full px-4 py-14"
+    >
       <div className="mx-auto max-w-7xl">
         <div className="rounded-3xl border border-border bg-card shadow-sm overflow-hidden">
           <div className="relative px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
@@ -55,8 +63,8 @@ export default function FollowUs() {
                   Follow Us on Social Media
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-                  Get the latest arrivals, offers and machine-part tips. Join our
-                  community for behind-the-scenes updates from Niks Spares.
+                  Get the latest arrivals, offers and machine-part tips. Join
+                  our community for behind-the-scenes updates from Niks Spares.
                 </p>
               </div>
 
