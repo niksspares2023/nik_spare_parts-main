@@ -54,11 +54,24 @@ export default function ChatBot() {
   const pathname = usePathname();
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
   const scrollToBottom = useCallback(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, []);
+    // Target the Radix ScrollArea viewport (the real scroll container) and
+    // set scrollTop directly. Using `scrollIntoView` scrolls every scrollable
+    // ancestor (including the whole page), which breaks the chat's scroll.
+    const viewport = scrollAreaRef.current?.querySelector<HTMLElement>(
+      '[data-slot="scroll-area-viewport"]',
+    );
+    if (viewport) {
+      viewport.scrollTop = viewport.scrollHeight;
+    } else {
+      messagesEndRef.current?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+      });
+    }
+  }, [reduceMotion]);
 
   useEffect(() => {
     scrollToBottom();
@@ -210,7 +223,10 @@ export default function ChatBot() {
           </SheetHeader>
 
           {/* Messages */}
-          <ScrollArea className="min-h-0 flex-1 bg-muted/30">
+          <ScrollArea
+            ref={scrollAreaRef}
+            className="min-h-0 flex-1 bg-muted/30"
+          >
             <div
               role="log"
               aria-live="polite"
