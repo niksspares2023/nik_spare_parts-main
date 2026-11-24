@@ -64,10 +64,6 @@ export default function ProductsCategory() {
                         />
                       </div>
                     )}
-                    <ArrowRight
-                      className="absolute bottom-2 right-2 size-5 rounded-full border border-white/20 bg-black/40 text-white transition-opacity group-hover:opacity-100"
-                      aria-hidden
-                    />
                   </div>
                   <div className="flex items-center justify-between gap-3 border-t border-border px-3 py-2.5 sm:px-4">
                     <div className="min-w-0">
