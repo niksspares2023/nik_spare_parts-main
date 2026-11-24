@@ -1,63 +1,175 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Niks Spares — Next.js Application
+
+A modern spare parts e-commerce platform for JCB-type heavy machinery, built with Next.js 16, React 19, TypeScript, and Tailwind CSS v4.
+
+---
+
+## Tech Stack
+
+| Layer | Technology |
+|-------|------------|
+| Framework | Next.js 16 (App Router, Turbopack) |
+| Language | TypeScript 5 |
+| Styling | Tailwind CSS v4, CSS Variables |
+| Database | PostgreSQL (Prisma 7, Neon) |
+| Auth | Better Auth (managed) |
+| Email | Resend + React Email |
+| UI | Radix UI, Lucide React, shadcn patterns |
+| State | TanStack Query, TanStack Table |
+| Animation | Motion (Framer Motion) |
+| 3D | Three.js |
+| Payments/Uploads | UploadThing |
+| AI | Google Generative AI (Gemini) |
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Set up environment variables (see .env.example)
+cp .env.example .env
+# Edit .env with your keys
+
+# Generate Prisma client
+npm run postinstall
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-## Email (Resend)
+## Project Structure
 
-All transactional email goes through `lib/resend.ts`. Resend's SDK resolves with
-`{ data, error }` instead of throwing, so `sendEmail()` converts API errors into
-real exceptions — a failed send can no longer look like a success.
+```
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Homepage (Hero, Categories, HowWeWork, Export, Trust, Follow)
+│   ├── layout.tsx         # Root layout (fonts, providers, navbar, footer)
+│   ├── [...slug]/         # Dynamic routes (about, products, blogs, contact, etc.)
+│   ├── auth/              # Authentication pages
+│   └── dashboard/         # Admin dashboard
+├── components/
+│   ├── home/              # Homepage sections
+│   ├── layout/            # Navbar, Footer, TopBar, Providers
+│   ├── ui/                # Reusable UI primitives (Card, Dialog, Table, etc.)
+│   └── become-a-dealer/   # Dealer signup flow
+├── lib/                   # Utilities (Prisma, Resend, Auth, Utils)
+├── hooks/                 # Custom React hooks
+├── actions/               # Server actions
+├── prisma/                # Database schema
+├── public/                # Static assets (logo, images, world-map.svg)
+└── motlab-promo/          # 🎬 Promo video (see below)
+```
 
-Required env vars:
+---
 
-| Variable             | Meaning                                                                 |
-| -------------------- | ----------------------------------------------------------------------- |
-| `RESEND_API_KEY`     | API key from https://resend.com/api-keys                                 |
-| `RESEND_FROM_EMAIL`  | Sender. Must be an address on a **verified** domain, e.g. `Nikspares <noreply@niksspares.com>` |
-| `NEXT_PUBLIC_APP_URL`| Base URL used to build links inside emails                              |
+## Key Features
 
-`onboarding@resend.dev` is Resend's sandbox sender: it only delivers to the
-Resend account owner and is rejected for every other recipient. Use it for
-local tests only.
+- **Product catalogue** with categories, search, and detail pages
+- **Dealer signup flow** with multi-step form
+- **Blog system** with rich text (Tiptap)
+- **Admin dashboard** with user management
+- **Authentication** (email/password, OAuth, magic links)
+- **Email notifications** (Resend + React Email templates)
+- **Image uploads** (UploadThing)
+- **Real-time chat widget** (WhatsApp integration)
+- **SEO-optimized** with dynamic metadata
 
-Check the setup at any time:
+---
+
+## 🎬 Promo Video (`motlab-promo/`)
+
+A **32-second portrait (9:16) brand promo** built entirely as code with [motlab](https://github.com/staryone/motlab) — no AI generation.
 
 ```bash
-npm run resend:check            # show domain + DNS record status
-npm run resend:check -- --verify  # re-check DNS after adding records
+cd motlab-promo
+motlab edit .          # Opens viewer at http://127.0.0.1:4173/p/motlab-promo/
 ```
 
-The script exits non-zero and explains what is wrong when mail cannot be sent.
+**Details:** [`motlab-promo/README.md`](motlab-promo/README.md)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Spec | Value |
+|------|-------|
+| Orientation | 1080 × 1920 (9:16) |
+| Duration | ~32.5s (7 scenes) |
+| Scenes | Logo → Hero → How We Work → Products → Trust → Export → CTA |
+| Transitions | Shape morphs (circle/rounded rect carry across cuts) |
+| Font | Manrope (400/600/800) |
+| Colours | Navy `#1A2535`, Gold `#E8B400` |
+| Audio | Local TTS voiceover (32.5s, matches video) |
+| Assets | All from `public/` (logo, hero bg, world map) |
 
-## Learn More
+**Export:** Press **Export** in viewer → 720p/1080p/1440p/4K → lands in `motlab-promo/out/`
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Environment Variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `DATABASE_URL` | Yes | Neon/PostgreSQL connection string |
+| `BETTER_AUTH_SECRET` | Yes | Auth encryption key (32+ chars) |
+| `BETTER_AUTH_URL` | Yes | App URL (e.g. `http://localhost:3000`) |
+| `RESEND_API_KEY` | Yes | Resend API key |
+| `RESEND_FROM_EMAIL` | Yes | Verified sender domain |
+| `NEXT_PUBLIC_APP_URL` | Yes | Public app URL for email links |
+| `GOOGLE_GENERATIVE_AI_API_KEY` | No | Gemini API for AI features |
+| `UPLOADTHING_TOKEN` | No | UploadThing for file uploads |
+| `ADMIN_EMAILS` | No | Comma-separated admin emails |
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev              # Development server (Turbopack)
+npm run build            # Production build
+npm run start            # Production server
+npm run resend:check     # Verify email domain + DNS
+npm run resend:check -- --verify  # Re-check DNS
+npx prisma studio        # Database GUI
+npx prisma migrate dev   # Run migrations
+```
+
+---
+
+## Deployment
+
+**Vercel (recommended):**
+1. Connect GitHub repo to Vercel
+2. Add environment variables
+3. Deploy — automatic builds on push
+
+**Docker/Standalone:**
+```bash
+npm run build
+# Output in .next/standalone for container deployment
+```
+
+---
+
+## Database (Neon + Prisma)
+
+- **Branch-based workflow**: Each PR gets a Neon branch with copied data
+- **Instant restore**: Point-in-time recovery to any second
+- **Autoscaling**: Scales to zero when idle
+- **Read replicas**: For analytics/heavy queries
+
+```bash
+# Create a branch for a feature
+npx neonctl branches create feature/xyz
+
+# Run migrations on branch
+npx prisma migrate deploy --preview-feature
+```
+
+---
+
+## License
+
+Private project — all rights reserved.
