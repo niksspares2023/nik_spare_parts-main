@@ -163,7 +163,7 @@ ${productsContext}
 - Keep responses clear and focused on helping the customer.`;
 
     const { text } = await generateText({
-      model: google("gemini-2.5-flash"),
+      model: google("gemini-3.5-flash-lite"),
       system: systemPrompt,
       messages: messages.map((m) => ({ role: m.role, content: m.content })),
     });
@@ -171,6 +171,9 @@ ${productsContext}
     return { success: true, text };
   } catch (error) {
     console.error("AI Chat Error:", error);
-    return { success: false, message: "Failed to get AI response. Please try again." };
+    return {
+      success: false,
+      message: "Failed to get AI response. Please try again.",
+    };
   }
 }
