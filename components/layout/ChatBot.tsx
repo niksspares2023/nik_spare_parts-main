@@ -96,7 +96,8 @@ export default function ChatBot() {
         content:
           res.success && res.text
             ? res.text
-            : res.message || "Sorry, I couldn't process that. Please try again.",
+            : res.message ||
+              "Sorry, I couldn't process that. Please try again.",
         createdAt: Date.now(),
       };
       setMessages((prev) => [...prev, reply]);
@@ -141,7 +142,7 @@ export default function ChatBot() {
         <motion.button
           onClick={() => setIsOpen(true)}
           aria-label="Open Niks Spares assistant"
-          className="group relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-primary to-amber-500 text-primary-foreground shadow-lg shadow-primary/30 ring-1 ring-white/20 lg:h-16 lg:w-16"
+          className="group relative flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-primary to-amber-500 text-primary-foreground shadow-lg shadow-primary/30 ring-1 ring-white/20 lg:h-16 lg:w-16"
           whileHover={
             reduceMotion
               ? undefined
@@ -220,7 +221,9 @@ export default function ChatBot() {
                 {messages.map((msg) => (
                   <motion.div
                     key={msg.id}
-                    initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
+                    initial={
+                      reduceMotion ? false : { opacity: 0, y: 12, scale: 0.98 }
+                    }
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{ duration: 0.25, ease: "easeOut" }}
                     className={cn(

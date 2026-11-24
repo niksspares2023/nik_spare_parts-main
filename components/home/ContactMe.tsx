@@ -9,6 +9,7 @@ import { useContact } from "@/hooks/use-contact";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
 import PageBanner from "./PageBanner";
+import FollowUs from "./FollowUs";
 
 export default function ContactMe() {
   const { createContact: createContactMutation, isLoading } = useContact();
@@ -185,6 +186,9 @@ export default function ContactMe() {
             </form>
           </div>
         </div>
+
+        {/* Follow us */}
+        <FollowUs />
 
         {/* Map strip */}
         <section className="mt-8 rounded-xl overflow-hidden shadow-sm border border-border">

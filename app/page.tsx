@@ -3,6 +3,7 @@ import HomeCategory from "@/components/home/HomeCategory";
 import HowWeWork from "@/components/home/HowWeWork";
 import ExportSupport from "@/components/home/ExportSupport";
 import TrustStrip from "@/components/home/TrustStrip";
+import FollowUs from "@/components/home/FollowUs";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <HowWeWork />
       <ExportSupport />
       <TrustStrip />
+      <FollowUs />
     </div>
   );
 }
