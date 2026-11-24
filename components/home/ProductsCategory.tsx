@@ -5,7 +5,7 @@ import { useCategory } from "@/hooks/use-category";
 import Link from "next/link";
 import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PackageSearch } from "lucide-react";
 
 export default function ProductsCategory() {
   const { categories, isError, isLoading } = useCategory();
@@ -26,6 +26,17 @@ export default function ProductsCategory() {
             Array.from({ length: 8 }).map((_, i) => (
               <CategorySkeleton key={i} />
             ))}
+          {!isError && !isLoading && (!categories || categories.length === 0) && (
+            <div className="col-span-full flex flex-col items-center justify-center py-16 px-6">
+              <div className="size-16 rounded-full bg-muted flex items-center justify-center mb-4">
+                <PackageSearch className="size-8 text-muted-foreground/50" />
+              </div>
+              <h3 className="text-xl font-semibold text-card-foreground">No categories yet</h3>
+              <p className="text-muted-foreground mt-1 max-w-sm text-center">
+                Categories will appear here once they're created in the dashboard.
+              </p>
+            </div>
+          )}
           {!isError &&
             categories?.map((c: any) => (
               <Link
