@@ -39,8 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-
+opencode.json
 /lib/generated/prisma
-.opencode*
-.vscode*
-opencode*
+
+# OpenNext
+/.open-next
+
+# wrangler files
+.wrangler
+.dev.vars*
