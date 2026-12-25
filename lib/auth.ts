@@ -187,9 +187,10 @@ export const auth = betterAuth({
 });
 
 export const Session = async () => {
+  const requestHeaders = await headers();
   try {
     return await auth.api.getSession({
-      headers: await headers(),
+      headers: requestHeaders,
     });
   } catch (error) {
     console.error("Session error:", error);
