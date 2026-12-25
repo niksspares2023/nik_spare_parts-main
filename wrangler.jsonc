@@ -2,13 +2,9 @@
  * For more details on how to configure Wrangler, refer to:
  * https://developers.cloudflare.com/workers/wrangler/configuration/
  */
-/**
- * For more details on how to configure Wrangler, refer to:
- * https://developers.cloudflare.com/workers/wrangler/configuration/
- */
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "nik_spare_parts",
+	"name": "nik-spare-com",
 	"main": ".open-next/worker.js",
 	"compatibility_date": "2026-12-17",
 	"compatibility_flags": [
@@ -28,7 +24,7 @@
 			// Self-reference service binding, the service name must match the worker name
 			// see https://opennext.js.org/cloudflare/caching
 			"binding": "WORKER_SELF_REFERENCE",
-			"service": "nik_spare_parts"
+			"service": "nik-spare-com"
 		}
 	],
 	"observability": {
