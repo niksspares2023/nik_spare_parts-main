@@ -12,6 +12,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import MakeACall from "@/components/layout/MakeACall";
 import ChatBot from "@/components/layout/ChatBot";
 import WhatsappBot from "@/components/layout/WhatsappBot";
+import MaintenancePopup from "@/components/layout/MaintenancePopup";
 
 const font = Montserrat({
   subsets: ["latin"],
@@ -45,10 +46,13 @@ export default function RootLayout({
 
           <TopBar />
           <Navbar />
-          <TooltipProvider>
-            {children}
-          </TooltipProvider>
+          <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="top-right" />
+          {/* ===== MAINTENANCE POPUP =====
+               Comment out this block to hide the popup. ===== */}
+          <MaintenancePopup />
+          {/* ===== END MAINTENANCE POPUP ===== */}
+
           <Footer />
           <MakeACall />
           <ChatBot />
