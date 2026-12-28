@@ -1,6 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 interface TeamMember {
   id: string;
@@ -16,8 +17,7 @@ const teamMembers: TeamMember[] = [
     id: "member-1",
     name: "Devdeep Yadav",
     role: "Co-Founder & Managing partner",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-one.png",
+    image: "/devdeep_yadav.jpeg",
     // xUrl: "https://x.com",
     // linkedinUrl: "https://linkedin.com",
   },
@@ -25,8 +25,7 @@ const teamMembers: TeamMember[] = [
     id: "member-2",
     name: "Nitin Sharma",
     role: "Co-Founder & Partner",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-two.png",
+    image: "/nitin_sharma.jpeg",
     // xUrl: "https://x.com",
     // linkedinUrl: "https://linkedin.com",
   },
@@ -75,15 +74,15 @@ const LinkedInIcon = () => (
 
 export default function Team5() {
   return (
-    <section className="w-full py-8 lg:py-12">
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <section className="w-full py-10 lg:py-14">
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:gap-8">
           {teamMembers.map((member, index) => (
             <article
               key={`${member.id}-${index}`}
-              className="group overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
+              className="group overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-xl"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[var(--navy)]">
+              <div className="relative aspect-[1192/1600] overflow-hidden bg-[var(--navy)]">
                 <div
                   aria-hidden
                   className="absolute -right-8 -top-10 size-28 rounded-full border-[12px] border-primary/10 transition-transform duration-500 group-hover:scale-110"
@@ -92,17 +91,24 @@ export default function Team5() {
                   aria-hidden
                   className="absolute -bottom-12 -left-8 size-24 rounded-full bg-primary/[0.06]"
                 />
-                <span className="absolute inset-0 flex items-center justify-center text-3xl font-black tracking-tight text-white/90 sm:text-4xl">
+                <span className="absolute inset-0 flex items-center justify-center text-5xl font-black tracking-tight text-white/90 sm:text-6xl">
                   {initials(member.name)}
                 </span>
-                <span className="absolute bottom-2.5 left-3 text-[8px] font-semibold uppercase tracking-[0.22em] text-white/30">
+                <span className="absolute bottom-3 left-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/30">
                   Niks Spares
                 </span>
+                <Image
+                  src={member.image}
+                  fill
+                  alt={member.name}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 560px"
+                  className="object-cover"
+                />
               </div>
 
-              <div className="space-y-1 px-3 py-3 sm:px-4">
+              <div className="space-y-1.5 px-5 py-5">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="min-w-0 truncate text-[13px] font-bold text-card-foreground sm:text-sm">
+                  <h3 className="min-w-0 truncate text-lg font-bold text-card-foreground sm:text-xl">
                     {member.name}
                   </h3>
                   <div className="flex shrink-0 items-center gap-1">
@@ -136,7 +142,7 @@ export default function Team5() {
                     )}
                   </div>
                 </div>
-                <p className="text-[11px] text-muted-foreground sm:text-xs">
+                <p className="text-sm text-muted-foreground sm:text-base">
                   {member.role}
                 </p>
               </div>
