@@ -14,66 +14,21 @@ interface TeamMember {
 const teamMembers: TeamMember[] = [
   {
     id: "member-1",
-    name: "Sarah Chen",
-    role: "Head of Design",
+    name: "Devdeep Yadav",
+    role: "Co-Founder & Managing partner",
     image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-five.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
+      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-one.png",
+    // xUrl: "https://x.com",
+    // linkedinUrl: "https://linkedin.com",
   },
   {
     id: "member-2",
-    name: "Marcus Rodriguez",
-    role: "VP of Engineering",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-one.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
-  },
-  {
-    id: "member-3",
-    name: "James Mitchell",
-    role: "Product Manager",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-four.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
-  },
-  {
-    id: "member-4",
-    name: "David Kim",
-    role: "Founder & CEO",
+    name: "Nitin Sharma",
+    role: "Co-Founder & Partner",
     image:
       "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-two.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
-  },
-  {
-    id: "member-5",
-    name: "Olivia Koe",
-    role: "Lead Designer",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1774017708/member-six.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
-  },
-  {
-    id: "member-6",
-    name: "Amara Okonkwo",
-    role: "CTO",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-three.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
-  },
-  {
-    id: "member-7",
-    name: "Sarah Chen",
-    role: "Head of Design",
-    image:
-      "https://res.cloudinary.com/harshitproject/image/upload/v1746774430/member-five.png",
-    xUrl: "https://x.com",
-    linkedinUrl: "https://linkedin.com",
+    // xUrl: "https://x.com",
+    // linkedinUrl: "https://linkedin.com",
   },
 ];
 
