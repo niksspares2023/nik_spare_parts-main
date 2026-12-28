@@ -48,10 +48,8 @@ export default function RootLayout({
           <Navbar />
           <TooltipProvider>{children}</TooltipProvider>
           <Toaster position="top-right" />
-          {/* ===== MAINTENANCE POPUP =====
-               Comment out this block to hide the popup. ===== */}
-          <MaintenancePopup />
-          {/* ===== END MAINTENANCE POPUP ===== */}
+
+          {/* <MaintenancePopup /> */}
 
           <Footer />
           <MakeACall />

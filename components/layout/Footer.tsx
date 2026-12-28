@@ -91,7 +91,7 @@ export default function Footer() {
                 <Link href="/products">Products</Link>
               </li>
               <li className="text-sm text-white/70 transition-colors hover:text-primary">
-                <Link href="/products/category">Categories</Link>
+                <Link href="/category">Categories</Link>
               </li>
               <li className="text-sm text-white/70 transition-colors hover:text-primary">
                 <Link href="/contact">Contact</Link>
